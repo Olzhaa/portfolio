@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://olzhaa.github.io/portfolio/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://olzhaa.github.io/portfolio/">
 <meta property="og:title" content="Olzhabek Adilbek · UI/UX и бренд-дизайнер">
-<meta property="og:description" content="Интерфейсы, дизайн-системы и айдентика. Кейсы: SDU Life, JIHC, DataJol, Spreadsheets from Zero.">
+<meta property="og:description" content="Интерфейсы, дизайн-системы и айдентика. Кейсы: SDU Life, JIHC, Tolqyn, Spreadsheets from Zero.">
 <meta property="og:image" content="https://olzhaa.github.io/portfolio/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="UI/UX и бренд-дизайнер. Интерфейсы, дизайн-системы и айдентика.">
@@ -102,7 +102,7 @@ footer{padding-block:clamp(90px,10vw,160px) var(--m)}.ft{background:var(--pan);b
 <footer class="w" id="contact"><div class="ft"><p data-t="talk"></p><a class="mail" href="mailto:olzha.adilbek@gmail.com">olzha.adilbek@gmail.com</a><div class="ln"><button class="lk" type="button" id="copy" data-t="copy"></button><a class="lk" href="https://github.com/Olzhaa">GitHub</a><a class="lk" href="https://is.gd/Uszgi8">Figma</a><span class="loc"><span><i data-t="city" style="font-style:normal"></i> <time id="clock"></time></span></span></div></div></footer>
 <div id="tip" role="tooltip" hidden></div>
 <script src="dots.js"></script>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -155,7 +155,7 @@ const mark=b=>`<article class="case"><div class="tp"><div><h1>${b.t}</h1><p clas
  <div class="mz" style="margin-top:clamp(50px,6vw,100px)">${b.i.map(i=>`<div class="pn t-img${/juz|qan/.test(i)?' fit':''}" style="--s:6">${im(i,b.t)}</div>`).join('')}</div>${nx(b)}</article>`;
 const rows=a=>`<div class="jobs">${a.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span><span>${r[2]}</span></div>`).join('')}</div>`;
 const about=()=>{const a=A[I?'en':'ru'],s=(h,b)=>`<div class="sx"><h2 style="font-size:clamp(24px,2.3vw,36px)">${h}</h2>${b}</div>`;return `<article class="case"><h1>${a.h}</h1>${s('',`<div class="tx">${a.p.map(p=>`<p style="font-size:clamp(19px,1.6vw,24px);line-height:1.4">${p}</p>`).join('')}</div>`)}${s(a.e,rows(a.j))}${s(a.s,rows(a.g))}${s(a.ed,rows(a.d))}</article>`};
-const find=h=>ALL.find(w=>w.id===h),body=v=>{const w=find(v);return w?(w.s?mark(w):item(w)):about()};
+const find=h=>ALL.find(w=>w.id===(h==='datajol'?'tolqyn':h)),body=v=>{const w=find(v);return w?(w.s?mark(w):item(w)):about()};
 let view='',back=0,hit=false;addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!e.target.closest('button')){hit=true;location.hash=g.dataset.go}if(e.target.closest('a[href^="#"]'))hit=true;setTimeout(()=>hit=false,300)},true);
 const route=first=>{const h=location.hash.slice(1),v=find(h)||h==='about'?h:'';tipOff();if(v){if(!view)back=scrollY;$('#home').hidden=true;const p=$('#page');p.hidden=false;p.innerHTML=body(v);wire(p);document.title=(find(v)?.t||T.nAbout[I])+' · Olzhabek Adilbek';scrollTo(0,0);view=v}
  else{const was=view;view='';$('#page').hidden=true;$('#page').innerHTML='';$('#home').hidden=false;document.title='Olzhabek Adilbek · '+(I?'UI/UX and brand designer':'UI/UX и бренд-дизайнер');if(was)lay();if(was&&!hit){scrollTo(0,back);return}const e=h==='work'||h==='contact'?$('#'+h):null,b=was||first||calm?'auto':'smooth';if(e)e.scrollIntoView({behavior:b});else if(h==='top'||was)scrollTo({top:0,behavior:b})}};
