@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://olzhaa.github.io/portfolio/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://olzhaa.github.io/portfolio/">
 <meta property="og:title" content="Olzhabek Adilbek · UI/UX и бренд-дизайнер">
-<meta property="og:description" content="Интерфейсы, дизайн-системы и айдентика. Кейсы: SDU Life, JIHC, Tolqyn, Spreadsheets from Zero.">
+<meta property="og:description" content="Интерфейсы, дизайн-системы и айдентика. Кейсы: SDU Life, JIHC, Tolqyn, Spreadsheets from Zero, Habit Share, TezTap Duel, Bölip.">
 <meta property="og:image" content="https://olzhaa.github.io/portfolio/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="UI/UX и бренд-дизайнер. Интерфейсы, дизайн-системы и айдентика.">
@@ -69,6 +69,7 @@ header a:not(.me):hover,header button:hover{color:var(--redt)}.me{gap:10px;margi
 [data-go]{cursor:pointer}.tl{position:relative}.tl .in{padding:16px 6px 0}.tl .in a{font-weight:600;text-decoration:none;font-size:clamp(19px,1.5vw,23px);letter-spacing:-.02em}.tl .in a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}.tl:hover .in a{color:var(--redt)}.tl .in p{color:var(--dim)}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px var(--g)}.g3 .pn{height:clamp(360px,33vw,540px)}.g3 .t-ph .ph{width:min(43%,230px)}
 .g3 .t-img{aspect-ratio:4/3;height:auto}.g3 .two{grid-column:span 2}.g3 .two .t-img{aspect-ratio:auto;height:100%}.tl.two{display:grid;grid-template-rows:1fr auto}
+.gc{grid-template-columns:repeat(2,minmax(0,1fr))}.gc>:first-child{grid-column:1/-1}
 @media(max-width:820px){.g3{grid-template-columns:minmax(0,1fr)}.g3 .two{grid-column:auto}.g3 .pn{height:auto}.g3 .t-ph{height:112vw;max-height:560px}.g3 .two .t-img{aspect-ratio:4/3;height:auto}}
 .note{color:var(--dim);font-size:15.5px;max-width:48em}
 
@@ -102,7 +103,7 @@ footer{padding-block:clamp(90px,10vw,160px) var(--m)}.ft{background:var(--pan);b
 <footer class="w" id="contact"><div class="ft"><p data-t="talk"></p><a class="mail" href="mailto:olzha.adilbek@gmail.com">olzha.adilbek@gmail.com</a><div class="ln"><button class="lk" type="button" id="copy" data-t="copy"></button><a class="lk" href="https://github.com/Olzhaa">GitHub</a><a class="lk" href="https://is.gd/Uszgi8">Figma</a><span class="loc"><span><i data-t="city" style="font-style:normal"></i> <time id="clock"></time></span></span></div></div></footer>
 <div id="tip" role="tooltip" hidden></div>
 <script src="dots.js"></script>
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -141,7 +142,7 @@ const wire=r=>$$('.pn video',r).forEach(v=>{const b=v.nextElementSibling;if(calm
 const tags=a=>`<div class="tags">${a.map(g=>`<span>${x(g)}</span>`).join('')}</div>`,main=W.filter(w=>!w.cpt),cons=W.filter(w=>w.cpt),ALL=[...W,...B];
 const tile=(w,p,c='')=>`<div class="tl ${c}">${p}<div class="in"><a href="#${w.id}">${w.t}</a><p>${x(w.k)}</p></div></div>`,shot=i=>`<div class="pn t-img" style="--c:#fff">${im(i)}</div>`,mov=b=>`<div class="pn t-img" style="--c:none">${film(b.v+'-start')}</div>`;
 const home=()=>{$('#work').innerHTML=main.map(w=>`<section class="pr"><div class="hd"><div><h2><a href="#${w.id}">${w.t}</a></h2><p>${x(w.k)}</p>${tags(w.tags)}</div><div><p>${x(w.side)}</p><a class="lk" href="#${w.id}" aria-label="${T.read[I]}: ${w.t}">${t('read')}</a></div></div><div class="mz" data-go="${w.id}">${w.m.map(m=>pn(...m,w.t)).join('')}</div></section>`).join('')
- +`<section class="pr"><div class="hd"><h2>${t('conc')}</h2></div><div class="g3">${cons.map(w=>tile(w,pn(12,...w.card,w.t))).join('')}</div></section>`
+ +`<section class="pr"><div class="hd"><h2>${t('conc')}</h2></div><div class="g3 gc">${cons.map(w=>tile(w,pn(12,...w.card,w.t))).join('')}</div></section>`
  +`<section class="pr"><div class="hd"><h2>${t('brand')}</h2></div><div class="g3">${tile(B[0],mov(B[0]),'two')}${tile(B[1],mov(B[1]))}${B.slice(2).map(b=>tile(b,mov(b))).join('')}</div><p class="note" style="margin-top:34px">${t('ai')}</p></section>`;wire($('#work'))};
 const nx=w=>{const n=ALL[(ALL.indexOf(w)+1)%ALL.length];return `<a class="next" href="#${n.id}"><div><span>${t('next')}</span><b>${n.t}</b></div><i class="lk" aria-hidden="true"></i></a>`};
 const blk=(h,p)=>`<div><h2>${h}</h2>${p}</div>`;
