@@ -358,4 +358,5 @@ const KZ={"Платформа студенческой жизни SDU University
 "В дизайне с 2020 года: начинал с брендинга, сейчас проектирую веб- и мобильные интерфейсы и дизайн-системы. Каждый экран начинаю с вопроса, с которым на него пришёл человек.":"2020 жылдан бері дизайндамын: брендингтен бастадым, қазір веб және мобильді интерфейстер мен дизайн-жүйелер жобалаймын. Әр экранды адамның оған қандай сұрақпен келгенінен бастаймын.",
 "Написать в Telegram":"Telegram-ға жазу",
 "Работает: tolqyn-learn.vercel.app":"Жұмыс істеп тұр: tolqyn-learn.vercel.app",
-"Работает: excel-course-kz.vercel.app":"Жұмыс істеп тұр: excel-course-kz.vercel.app"};
+"Работает: excel-course-kz.vercel.app":"Жұмыс істеп тұр: excel-course-kz.vercel.app",
+"Product Designer в Monte Group, UX/UI":"Monte Group-та Product Designer, UX/UI"};
