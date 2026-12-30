@@ -32,6 +32,10 @@ header a:not(.me):hover,header button:hover{color:var(--redt)}.me{gap:10px;margi
 .mark{width:28px;height:28px;color:var(--red);flex:none}.mark svg{width:100%;height:100%;display:block}
 @media(max-width:600px){header .me span{display:none}header a,header button{font-size:15px}}
 
+/* movement: the page glides, blocks rise once, the menu steps aside on the way down */
+html.lenis{height:auto}header{transition:transform .5s cubic-bezier(.2,.7,.2,1)}header.up{transform:translateY(-101%)}header:focus-within{transform:none}
+.rv{opacity:0}.wd{display:inline-block;clip-path:inset(-.12em -.2em -.2em)}.wd>span{display:inline-block}@media print{.rv{opacity:1}}
+
 /* first panel: words on the left, one field of dots on the right */
 .hero{background:var(--pan);border-radius:var(--r);position:relative;overflow:hidden;min-height:min(780px,calc(100svh - 68px - var(--m)));padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;justify-content:flex-end}
 .hero>div{position:relative;z-index:1;max-width:min(46%,610px)}.hero h1{font-size:clamp(36px,4.3vw,68px);line-height:1.06}.hero p.d{margin-top:22px;font-size:clamp(17px,1.3vw,20px);text-wrap:pretty}
@@ -109,8 +113,9 @@ footer{padding-block:clamp(90px,10vw,160px) var(--m)}.ft{background:var(--pan);b
 <main id="page" class="w" hidden></main>
 <footer class="w" id="contact"><div class="ft"><p data-t="talk"></p><a class="mail" href="mailto:olzha.adilbek@gmail.com">olzha.adilbek@gmail.com</a><div class="ln"><button class="lk" type="button" id="copy" data-t="copy"></button><a class="lk" href="https://github.com/Olzhaa">GitHub</a><a class="lk" href="https://is.gd/Uszgi8">Figma</a><span class="loc"><span><i data-t="city" style="font-style:normal"></i> <time id="clock"></time></span></span></div></div></footer>
 <div id="tip" role="tooltip" hidden></div>
+<script src="lenis.js"></script>
 <script src="dots.js"></script>
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -169,9 +174,19 @@ document.addEventListener('pointerdown',e=>{const s=e.target.closest?.('.stick i
 const rows=a=>`<div class="jobs">${a.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span><span>${r[2]}</span></div>`).join('')}</div>`;
 const about=()=>{const a=A[I?'en':'ru'],s=(h,b)=>`<div class="sx"><h2 style="font-size:clamp(24px,2.3vw,36px)">${h}</h2>${b}</div>`;return `<article class="case"><h1>${a.h}</h1>${s('',`<div class="tx">${a.p.map(p=>`<p style="font-size:clamp(19px,1.6vw,24px);line-height:1.4">${p}</p>`).join('')}</div>`)}${s(a.e,rows(a.j))}${s(a.s,rows(a.g))}${s(a.ed,rows(a.d))}</article>`};
 const find=h=>ALL.find(w=>w.id===(h==='datajol'?'tolqyn':h)),body=v=>{const w=find(v);return w?(w.s?mark(w):item(w)):about()};
+/* ---- movement ---- */
+const EASE='cubic-bezier(.2,.7,.2,1)',lenis=window.Lenis&&!calm?new Lenis({lerp:.1,autoRaf:true}):null,topOf=q=>typeof q==='number'?q:q.getBoundingClientRect().top+scrollY-84;
+const jump=q=>{if(!lenis)return scrollTo(0,topOf(q));lenis.resize();lenis.scrollTo(topOf(q),{immediate:true,force:true})},glide=q=>lenis?lenis.scrollTo(topOf(q),{duration:1.4,easing:p=>1-(1-p)**4}):scrollTo(0,topOf(q));
+const rise=calm?null:new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach(({target:e},i)=>{rise.unobserve(e);e.classList.remove('rv');e.animate([{opacity:0,transform:'translateY(36px)'},{opacity:1,transform:'none'}],{duration:900,delay:Math.min(i,5)*80,easing:EASE,fill:'backwards'})}),{rootMargin:'0px 0px -7% 0px'});
+/* only what is still below the screen waits for its turn, so nothing visible ever blinks */
+const settle=r=>{if(rise)$$('.pn,.in,.bw figure,.sx>:not(.jobs),.jobs div,.so h3,.qa>div,.shelf,.stick,.bh,.note,.next,.ft',r).forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rv');rise.observe(e)}})};
+const words=h=>{if(calm||!h||!h.offsetHeight)return;const s=h.textContent,H=h.offsetHeight;h.setAttribute('aria-label',s);h.innerHTML=s.split(' ').map(w=>`<span class="wd" aria-hidden="true"><span>${w}</span></span>`).join(' ');const end=()=>{if(h.textContent===s)h.textContent=s;h.removeAttribute('aria-label')};if(h.offsetHeight!==H)return end();
+ const a=$$('.wd>span',h).map((e,i)=>e.animate([{transform:'translateY(115%)'},{transform:'none'}],{duration:900,delay:60+i*60,easing:EASE,fill:'backwards'}));a.at(-1).onfinish=end};
+let was0=0;const bar=$('header');addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-was0)<4)return;bar.classList.toggle('up',y>500&&y>was0);was0=y},{passive:true});
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const id=a.hash.slice(1);if(id==='contact'||!view&&(id==='work'||id==='top')){e.preventDefault();glide(id==='top'?0:$('#'+id))}});
 let view='',back=0,hit=false;addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!e.target.closest('button')){hit=true;location.hash=g.dataset.go}if(e.target.closest('a[href^="#"]'))hit=true;setTimeout(()=>hit=false,300)},true);
-const route=first=>{const h=location.hash.slice(1),v=find(h)||h==='about'?h:'';tipOff();if(v){if(!view)back=scrollY;$('#home').hidden=true;const p=$('#page');p.hidden=false;p.innerHTML=body(v);wire(p);document.title=(find(v)?.t||T.nAbout[I])+' · Olzhabek Adilbek';scrollTo(0,0);view=v}
- else{const was=view;view='';$('#page').hidden=true;$('#page').innerHTML='';$('#home').hidden=false;document.title='Olzhabek Adilbek · '+(I?'UI/UX and brand designer':'UI/UX и бренд-дизайнер');if(was)lay();if(was&&!hit){scrollTo(0,back);return}const e=h==='work'||h==='contact'?$('#'+h):null,b=was||first||calm?'auto':'smooth';if(e)e.scrollIntoView({behavior:b});else if(h==='top'||was)scrollTo({top:0,behavior:b})}};
+const route=first=>{const h=location.hash.slice(1),v=find(h)||h==='about'?h:'';tipOff();if(v){if(!view)back=scrollY;$('#home').hidden=true;const p=$('#page');p.hidden=false;p.innerHTML=body(v);wire(p);document.title=(find(v)?.t||T.nAbout[I])+' · Olzhabek Adilbek';jump(0);settle(p);words($('h1',p));view=v}
+ else{const was=view;view='';$('#page').hidden=true;$('#page').innerHTML='';$('#home').hidden=false;document.title='Olzhabek Adilbek · '+(I?'UI/UX and brand designer':'UI/UX и бренд-дизайнер');if(was)lay();if(was&&!hit){jump(back);return}const e=h==='work'||h==='contact'?$('#'+h):null,m=was||first?jump:glide;if(e)m(e);else if(h==='top'||was)m(0)}};
 
 /* ---- words explained on hover, focus or tap ---- */
 const tip=$('#tip'),tipOff=()=>tip.hidden=true,tipOn=e=>{const b=e.target.closest?.('.tm');if(!b)return tipOff();tip.textContent=b.dataset.d;tip.hidden=false;const r=b.getBoundingClientRect(),w=tip.offsetWidth;tip.style.left=Math.max(14,Math.min(innerWidth-w-14,r.left+r.width/2-w/2))+'px';tip.style.top=scrollY+r.top-tip.offsetHeight-10+'px'};
@@ -205,7 +220,7 @@ $('#lang').onclick=()=>{I=1-I;store.set('oa-lang',I?'en':'ru');text();if(view){$
 $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('olzha.adilbek@gmail.com');b.textContent=T.copied[I];setTimeout(()=>b.textContent=T.copy[I],1600)}catch{}};
 const tick=()=>$('#clock').textContent=new Intl.DateTimeFormat('ru',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Almaty'}).format(new Date());tick();setInterval(tick,15000);
 new ResizeObserver(()=>{if(cv.clientWidth&&(cv.clientWidth!==CW||cv.clientHeight!==CH)){lay();if(!run)draw()}}).observe(cv);
-text();lay();addEventListener('hashchange',()=>route());route(true);
+text();lay();addEventListener('hashchange',()=>route());route(true);settle(document.body);if(!view)words($('.hero h1'));
 }
 </script>
 </body>
