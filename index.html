@@ -27,10 +27,10 @@ img,video{display:block;max-width:100%}button{font:inherit;color:inherit;backgro
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 header{position:sticky;top:0;z-index:20;background:#fff;display:flex;align-items:center;gap:6px clamp(16px,2vw,30px);height:68px;padding-inline:var(--m)}
-header a,header button{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;font-weight:500;font-size:16px}
-header a:not(.me):hover,header button:hover{color:var(--redt)}.me{gap:10px;margin-right:auto;font-weight:600}
+header a,.lg{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;font-weight:500;font-size:16px}
+header a:not(.me):hover,.lg:hover{color:var(--redt)}.lg{position:relative;gap:6px}.lg select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px}.lg select option{color:#17171a}.lg svg{width:10px;fill:none;stroke:currentColor;stroke-width:1.6}.lg:has(:focus-visible){outline:2px solid currentColor;outline-offset:2px;border-radius:6px}.me{gap:10px;margin-right:auto;font-weight:600}
 .mark{width:28px;height:28px;color:var(--red);flex:none}.mark svg{width:100%;height:100%;display:block}
-@media(max-width:600px){header .me span{display:none}header a,header button{font-size:15px}}
+@media(max-width:600px){header .me span{display:none}header a,.lg{font-size:15px}}
 
 /* movement: the page glides, blocks rise once, the menu steps aside on the way down */
 html.lenis{height:auto}header{transition:transform .5s cubic-bezier(.2,.7,.2,1)}header.up{transform:translateY(-101%)}header:focus-within{transform:none}
@@ -107,7 +107,7 @@ footer{padding-block:clamp(90px,10vw,160px) var(--m)}.ft{background:var(--pan);b
 </style>
 </head>
 <body>
-<header><a class="me" href="#top" aria-label="Olzhabek Adilbek"><i class="mark"></i><span>Olzhabek Adilbek</span></a><a href="#work" data-t="nWork"></a><a href="#about" data-t="nAbout"></a><a href="#contact" data-t="nContact"></a><button id="lang" type="button" aria-label="Switch language"></button></header>
+<header><a class="me" href="#top" aria-label="Olzhabek Adilbek"><i class="mark"></i><span>Olzhabek Adilbek</span></a><a href="#work" data-t="nWork"></a><a href="#about" data-t="nAbout"></a><a href="#contact" data-t="nContact"></a><label class="lg"><span aria-hidden="true"></span><select id="lang" aria-label="Тіл / Язык / Language"><option value="kz" lang="kk">Қазақша</option><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option></select><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></label></header>
 <div id="home">
 <div class="w"><section class="hero"><canvas aria-hidden="true"></canvas><div><img class="me0" src="img/me.webp" width="520" height="520" alt=""><h1 data-t="hi"></h1><p class="d" data-t="hiP"></p><div class="act"><a class="b tg" href="https://t.me/ollzhaa"><span data-t="tg"></span><svg viewBox="7 9 24 22" aria-hidden="true"><path d="M8.9 19.4 28 12c.9-.3 1.7.2 1.4 1.5l-3.3 15.3c-.2 1.1-.9 1.4-1.8.9l-4.9-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.2-8.3c.4-.4-.1-.6-.6-.2L13.6 22.400l-4.900-1.500c-1.100-.3-1.100-1.100.2-1.500z"/></svg></a><a class="b o" href="#work" data-t="see"></a></div><p class="loc" data-t="place"></p></div><div class="cap"><span id="stage"></span><button class="pp" id="hold" type="button"></button></div></section></div>
 <main id="work" class="w"></main>
@@ -117,7 +117,7 @@ footer{padding-block:clamp(90px,10vw,160px) var(--m)}.ft{background:var(--pan);b
 <div id="tip" role="tooltip" hidden></div>
 <script src="lenis.js"></script>
 <script src="dots.js"></script>
-<script src="data.js?v=6"></script>
+<script src="data.js?v=6"></script><script src="kz.js?v=1"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -127,7 +127,12 @@ const crown=(poles)=>{let p='';if(poles)for(let i=0;i<48;i++){const a=i*Math.PI/
  const r=poles?58:86,arcs=[-.24,0,.24].map(k=>{const y=100+k*r,x=Math.sqrt(r*r-(k*r)**2),q=-k*r*.34;return `M${(100-x).toFixed(1)} ${y.toFixed(1)}Q100 ${(y+q).toFixed(1)} ${(100+x).toFixed(1)} ${y.toFixed(1)}`}).join('');
  return `<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="100" cy="100" r="${r}" stroke-width="${poles?9:18}"/><g stroke-width="${poles?5:13}"><path d="${arcs}"/><path d="${arcs}" transform="rotate(90 100 100)"/></g>${poles?`<path d="${p}" stroke-width="3.6" stroke-linecap="round"/>`:''}</svg>`};
 $('.mark').innerHTML=crown(false);
-const A={ru:{h:'От бренда к интерфейсам',p:['Начинал с брендбуков, мерча и контента для соцсетей. Сейчас проектирую интерфейсы и дизайн-системы и связываю каждое решение с вопросом, с которым человек пришёл на экран.','Параллельно преподаю дизайн. Это приучило объяснять решения простыми словами и давать обратную связь по делу. Два учебных продукта из портфолио я придумал, спроектировал и запустил сам.'],
+const A={kz:{h:'Брендтен интерфейске',p:['Жолымды брендбуктан, мерчтен және әлеуметтік желі контентінен бастадым. Қазір интерфейстер мен дизайн-жүйелер жобалаймын, әр шешімді адамның экранға қандай сұрақпен келгенімен байланыстырамын.','Қатар дизайннан сабақ беремін. Бұл мені шешімді қарапайым сөзбен түсіндіруге және нақты кері байланыс беруге үйретті. Портфолиодағы екі оқу өнімін өзім ойлап тауып, жобалап, іске қостым.'],
+ e:'Тәжірибе',ed:'Білім және тілдер',s:'Немен көмектесемін',
+ j:[['Monte Group','Product Designer, толық емес жұмыс күні','2026 ақпаннан бері'],['Jambyl Innovation High College','Дизайн оқытушысы','2026'],['SDU University','Дизайннан аға оқытушы, студенттік іс-шаралар үйлестірушісі','2022–2026'],['JUZ40','Дизайнер: мерч және SMM','2023–2025'],['ABM Group','Графикалық дизайнер','2020–2022'],['Mamens','Тағылымдама, UI дизайн','2018'],['Фриланс','Тапсырыспен жасалған дизайн жобалар','']],
+ g:[['Интерфейстер','Web, iOS, Android, адаптив, прототиптер',''],['Дизайн-жүйелер','Figma variables, токендер, компоненттер, WCAG',''],['Зерттеу','Аудит, сұхбат сценарийлері, гипотезалар, A/B-тест жоспары',''],['Бренд','Логотип, брендбук, мерч, Photoshop, Illustrator','']],
+ d:[['Satbayev University','Докторантура (PhD), диссертация қорғалмаған, Management Information Systems','2023–2026'],['SDU University','Computer Science магистрі','2020–2022'],['SDU University','Ақпараттық жүйелер бакалавры','2016–2020'],['Тілдер','Қазақ тілі — ана тілім, түрік тілі C1, орыс және ағылшын тілдері B1–B2','']]},
+ru:{h:'От бренда к интерфейсам',p:['Начинал с брендбуков, мерча и контента для соцсетей. Сейчас проектирую интерфейсы и дизайн-системы и связываю каждое решение с вопросом, с которым человек пришёл на экран.','Параллельно преподаю дизайн. Это приучило объяснять решения простыми словами и давать обратную связь по делу. Два учебных продукта из портфолио я придумал, спроектировал и запустил сам.'],
  e:'Опыт',ed:'Образование и языки',s:'Чем помогу',
  j:[['Monte Group','Product Designer, частичная занятость','с февраля 2026'],['Jambyl Innovation High College','Преподаватель дизайна','2026'],['SDU University','Старший преподаватель дизайна, координатор студенческих мероприятий','2022–2026'],['JUZ40','Дизайнер: мерч и SMM','2023–2025'],['ABM Group','Графический дизайнер','2020–2022'],['Mamens','Стажировка, UI-дизайн','2018'],['Фриланс','Дизайн-проекты на заказ','']],
  g:[['Интерфейсы','Web, iOS, Android, адаптив, прототипы',''],['Дизайн-системы','Figma variables, токены, компоненты, WCAG',''],['Исследование','Аудит, сценарии интервью, гипотезы, план A/B-теста',''],['Бренд','Логотип, брендбук, мерч, Photoshop, Illustrator','']],
@@ -137,10 +142,10 @@ en:{h:'From brand to interfaces',p:['I started with brand books, merch and socia
  j:[['Monte Group','Product Designer, part-time','since Feb 2026'],['Jambyl Innovation High College','Design instructor','2026'],['SDU University','Senior lecturer in design, student events coordinator','2022–2026'],['JUZ40','Designer: merch and social media','2023–2025'],['ABM Group','Graphic designer','2020–2022'],['Mamens','UI design internship','2018'],['Freelance','Design projects for clients','']],
  g:[['Interfaces','Web, iOS, Android, responsive, prototypes',''],['Design systems','Figma variables, tokens, components, WCAG',''],['Research','Audits, interview scripts, hypotheses, A/B test plans',''],['Brand','Logo, brand book, merch, Photoshop, Illustrator','']],
  d:[['Satbayev University','Doctoral studies (PhD programme, not defended), Management Information Systems','2023–2026'],['SDU University','MSc Computer Science','2020–2022'],['SDU University','BSc Information Systems','2016–2020'],['Languages','Kazakh native, Turkish C1, Russian and English B1–B2','']]}};
-T.city=['Алматы','Almaty'];T.cv=['Скачать PDF','Download PDF'];T.cv2=['CV на английском','CV in Russian'];T.hi=['Привет, я Олжабек, Product\u00a0Designer','Hi, I’m Olzhabek, a\u00a0Product\u00a0Designer'];T.hiP=['В дизайне с 2020 года: начинал с брендинга, сейчас проектирую веб- и мобильные интерфейсы и дизайн-системы. Каждый экран начинаю с вопроса, с которым на него пришёл человек.','In design since 2020: I started with branding, now I design web and mobile interfaces and design systems. Every screen starts from the question a person brings to it.'];T.tg=['Написать в Telegram','Message me on Telegram'];
-let I=store.get('oa-lang')==='en'?1:0;const x=a=>a[I].replace(/\[\[(.+?)\|(.+?)\|(.+?)\]\]/g,(m,t,r,e)=>`<button type="button" class="tm" data-d="${I?e:r}">${t}</button>`),t=k=>x(T[k]);
+T.city=['Алматы','Almaty'];T.cv=['Скачать PDF','Download PDF'];const CVN={kz:{ru:'Орысша',en:'Ағылшынша'},ru:{kz:'На казахском',en:'На английском'},en:{kz:'In Kazakh',ru:'In Russian'}};T.hi=['Привет, я Олжабек, Product\u00a0Designer','Hi, I’m Olzhabek, a\u00a0Product\u00a0Designer'];T.hiP=['В дизайне с 2020 года: начинал с брендинга, сейчас проектирую веб- и мобильные интерфейсы и дизайн-системы. Каждый экран начинаю с вопроса, с которым на него пришёл человек.','In design since 2020: I started with branding, now I design web and mobile interfaces and design systems. Every screen starts from the question a person brings to it.'];T.tg=['Написать в Telegram','Message me on Telegram'];
+const LN=['kz','ru','en'],qL=new URLSearchParams(location.search).get('lang');let L=[qL==='kk'?'kz':qL,store.get('oa-lang')].find(l=>LN.includes(l))||'ru';const tr=a=>L==='en'?a[1]:L==='kz'?KZ[a[0]]??a[0]:a[0],x=a=>tr(a).replace(/\[\[(.+?)\|(.+?)\|(.+?)\]\]/g,(m,t,r,e)=>`<button type="button" class="tm" data-d="${L==='en'?e:r}">${t}</button>`),t=k=>x(T[k]);
 const ic={pause:'<svg viewBox="0 0 12 12"><path d="M1 0h3.5v12H1zM7.5 0H11v12H7.5z"/></svg>',play:'<svg viewBox="0 0 12 12"><path d="M2 0l10 6-10 6z"/></svg>'};
-const label=(b,on)=>{b.innerHTML=on?ic.pause:ic.play;b.setAttribute('aria-label',on?T.pause[I]:T.play[I])};
+const label=(b,on)=>{b.innerHTML=on?ic.pause:ic.play;b.setAttribute('aria-label',on?tr(T.pause):tr(T.play))};
 
 /* ---- panels ---- */
 const im=(n,a='')=>`<img src="img/${n}.webp" alt="${a}" loading="lazy">`,film=n=>`<video muted loop playsinline preload="none" poster="v/${n.replace('-start','')}.webp" data-src="v/${n}.mp4"></video><button class="pp" type="button"></button>`;
@@ -155,7 +160,7 @@ const wire=r=>$$('.pn video',r).forEach(v=>{const b=v.nextElementSibling;if(calm
 /* ---- pages ---- */
 const tags=a=>`<div class="tags">${a.map(g=>`<span>${x(g)}</span>`).join('')}</div>`,main=W.filter(w=>!w.cpt),cons=W.filter(w=>w.cpt),ALL=[...W,...B];
 const tile=(w,p,c='')=>`<div class="tl ${c}">${p}<div class="in"><a href="#${w.id}">${w.t}</a><p>${x(w.k)}</p></div></div>`,shot=i=>`<div class="pn t-img" style="--c:#fff">${im(i)}</div>`,mov=b=>`<div class="pn t-img" style="--c:none">${film(b.v+'-start')}</div>`;
-const home=()=>{$('#work').innerHTML=main.map(w=>`<section class="pr"><div class="hd"><div><h2><a href="#${w.id}">${w.t}</a></h2><p>${x(w.k)}</p>${tags(w.tags)}</div><div><p>${x(w.side)}</p><a class="lk" href="#${w.id}" aria-label="${T.read[I]}: ${w.t}">${t('read')}</a></div></div><div class="mz" data-go="${w.id}">${w.m.map(m=>pn(...m,w.t)).join('')}</div></section>`).join('')
+const home=()=>{$('#work').innerHTML=main.map(w=>`<section class="pr"><div class="hd"><div><h2><a href="#${w.id}">${w.t}</a></h2><p>${x(w.k)}</p>${tags(w.tags)}</div><div><p>${x(w.side)}</p><a class="lk" href="#${w.id}" aria-label="${tr(T.read)}: ${w.t}">${t('read')}</a></div></div><div class="mz" data-go="${w.id}">${w.m.map(m=>pn(...m,w.t)).join('')}</div></section>`).join('')
  +`<section class="pr"><div class="hd"><h2>${t('conc')}</h2></div><div class="g3 gc">${cons.map(w=>tile(w,pn(12,...w.card,w.t))).join('')}</div></section>`
  +`<section class="pr"><div class="hd"><h2>${t('brand')}</h2></div><div class="g3">${B.map(b=>tile(b,mov(b))).join('')}</div><p class="note" style="margin-top:34px">${t('ai')}</p></section>`;wire($('#work'))};
 const nx=w=>{const n=ALL[(ALL.indexOf(w)+1)%ALL.length];return `<a class="next" href="#${n.id}"><div><span>${t('next')}</span><b>${n.t}</b></div><i class="lk" aria-hidden="true"></i></a>`};
@@ -163,7 +168,7 @@ const blk=(h,p)=>`<div><h2>${h}</h2>${p}</div>`;
 const item=w=>`<article class="case"><div class="tp"><div><h1>${w.t}</h1><p class="kd">${x(w.k)}</p></div>${w.live?`<a class="b" href="${w.live}">${t('live')}</a>`:''}</div><div class="mz">${w.m.map(m=>pn(...m,w.t)).join('')}</div>
  <div class="nums">${w.num.map(n=>`<div><b>${n[0]}</b><span>${x(n[1])}</span></div>`).join('')}</div>
  <div class="sx"><dl class="facts">${['role','plat','stat'].map((k,i)=>`<div><dt>${t(k)}</dt><dd>${x(w.f[i])}</dd></div>`).join('')}</dl><div class="tx">${w.intro.map(b=>blk(x(b[0]),`<p>${x(b[1])}</p>`)).join('')}${w.did?blk(t('did'),`<ul class="ck">${w.did.map(d=>`<li>${x(d)}</li>`).join('')}</ul>`):''}${w.res?blk(t('res'),`<p>${x(w.res)}</p>`):''}</div></div>
- <h2 class="bh">${t('sol')}</h2>${w.sol.map(s=>`<section class="so"><h3>${x(s.h)}</h3>${s.list?`<ul class="ck no">${s.list.map(d=>`<li>${x(d)}</li>`).join('')}</ul>`:`<div class="qa"><div><span>${t(s.c?'was':'q')}</span><p>${x(s.q)}</p></div><div><span>${t(s.c?'now':'a')}</span><p>${x(s.a)}</p></div></div>`}${s.m?pn(12,...s.m,w.t+': '+s.h[I]):''}</section>`).join('')}
+ <h2 class="bh">${t('sol')}</h2>${w.sol.map(s=>`<section class="so"><h3>${x(s.h)}</h3>${s.list?`<ul class="ck no">${s.list.map(d=>`<li>${x(d)}</li>`).join('')}</ul>`:`<div class="qa"><div><span>${t(s.c?'was':'q')}</span><p>${x(s.q)}</p></div><div><span>${t(s.c?'now':'a')}</span><p>${x(s.a)}</p></div></div>`}${s.m?pn(12,...s.m,w.t+': '+tr(s.h)):''}</section>`).join('')}
  <div class="sx">${w.nx?`<h2 style="font-size:clamp(24px,2.3vw,36px)">${t('nx')}</h2>`:'<span></span>'}<div class="tx">${w.nx?`<p>${x(w.nx)}</p>`:''}<p class="note">${x(w.n)}</p></div></div>${nx(w)}</article>`;
 const MU=/^(j_(logo|phrase|t|g)|q_(box|shirt|tote|pat|cap|2)|n_(orn|logos|type))/,pic=(q,a)=>{const [n,b,c]=[].concat(typeof q==='string'?[q]:q),[W0,H0]=Z[n];return `<figure style="--k:${(W0/H0).toFixed(4)}"><div class="bp${MU.test(n)?' mu':''}"><img src="img/b_${n}.webp" width="${W0}" height="${H0}" alt="${a}${b?': '+x(b).replace(/<[^>]+>/g,''):''}" loading="lazy"></div>${b?`<figcaption>${c?`<b>${x(b)}</b>${x(c)}`:x(b)}</figcaption>`:''}</figure>`};
 const ST=[[1,3,8,21,-6],[5,33,5,19,4],[2,24,50,22,-4],[3,55,11,23,3],[6,84,8,6.6,5],[7,47,48,12.5,-3],[8,62,45,10.5,6],[4,3,62,21,3],[9,75,72,18,-5]];
@@ -174,7 +179,7 @@ const mark=b=>`<article class="case"><div class="tp"><div><h1>${b.t}</h1><p clas
 /* the stickers can be picked up with a mouse */
 document.addEventListener('pointerdown',e=>{const s=e.target.closest?.('.stick img');if(!s||e.pointerType!=='mouse')return;e.preventDefault();s.setPointerCapture(e.pointerId);const [a,b]=(s.style.translate||'0 0').split(' ').map(parseFloat),X=e.clientX-a,Y=e.clientY-(b||0);s.parentNode.append(s);s.setPointerCapture(e.pointerId);s.onpointermove=m=>s.style.translate=`${m.clientX-X}px ${m.clientY-Y}px`;s.onpointerup=s.onpointercancel=()=>s.onpointermove=null});
 const rows=a=>`<div class="jobs">${a.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span><span>${r[2]}</span></div>`).join('')}</div>`;
-const about=()=>{const a=A[I?'en':'ru'],s=(h,b)=>`<div class="sx"><h2 style="font-size:clamp(24px,2.3vw,36px)">${h}</h2>${b}</div>`;const cv=(l,c,s)=>`<a class="b cv ${c}" href="cv/Olzhabek-Adilbek-CV-${l}.pdf" download>${s}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.500v9M3.800 6.700 8 10.900l4.200-4.200M2 14.500h12"/></svg></a>`;return `<article class="case"><h1>${a.h}</h1><div class="act">${cv(I?'EN':'RU','',x(T.cv))}${cv(I?'RU':'EN','o',x(T.cv2))}</div>${s('',`<div class="tx">${a.p.map(p=>`<p style="font-size:clamp(19px,1.6vw,24px);line-height:1.4">${p}</p>`).join('')}</div>`)}${s(a.e,rows(a.j))}${s(a.s,rows(a.g))}${s(a.ed,rows(a.d))}</article>`};
+const about=()=>{const a=A[L],s=(h,b)=>`<div class="sx"><h2 style="font-size:clamp(24px,2.3vw,36px)">${h}</h2>${b}</div>`;const cv=(l,c,s)=>`<a class="b cv ${c}" href="cv/Olzhabek-Adilbek-CV-${l}.pdf" download>${s}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.500v9M3.800 6.700 8 10.900l4.200-4.200M2 14.500h12"/></svg></a>`;return `<article class="case"><h1>${a.h}</h1><div class="act">${cv(L.toUpperCase(),'',x(T.cv))}${LN.filter(l=>l!==L).map(l=>cv(l.toUpperCase(),'o',CVN[L][l])).join('')}</div>${s('',`<div class="tx">${a.p.map(p=>`<p style="font-size:clamp(19px,1.6vw,24px);line-height:1.4">${p}</p>`).join('')}</div>`)}${s(a.e,rows(a.j))}${s(a.s,rows(a.g))}${s(a.ed,rows(a.d))}</article>`};
 const find=h=>ALL.find(w=>w.id===(h==='datajol'?'tolqyn':h)),body=v=>{const w=find(v);return w?(w.s?mark(w):item(w)):about()};
 /* ---- movement ---- */
 const EASE='cubic-bezier(.2,.7,.2,1)',lenis=window.Lenis&&!calm?new Lenis({lerp:.1,autoRaf:true}):null,topOf=q=>typeof q==='number'?q:q.getBoundingClientRect().top+scrollY-84;
@@ -187,7 +192,7 @@ const words=h=>{if(calm||!h||!h.offsetHeight)return;const s=h.textContent,H=h.of
 let was0=0;const bar=$('header');addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-was0)<4)return;bar.classList.toggle('up',y>500&&y>was0);was0=y},{passive:true});
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const id=a.hash.slice(1);if(id==='contact'||!view&&(id==='work'||id==='top')){e.preventDefault();glide(id==='top'?0:$('#'+id))}});
 let view='',back=0,hit=false;addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!e.target.closest('button')){hit=true;location.hash=g.dataset.go}if(e.target.closest('a[href^="#"]'))hit=true;setTimeout(()=>hit=false,300)},true);
-const route=first=>{const h=location.hash.slice(1),v=find(h)||h==='about'?h:'';tipOff();if(v){if(!view)back=scrollY;$('#home').hidden=true;const p=$('#page');p.hidden=false;p.innerHTML=body(v);wire(p);document.title=(find(v)?.t||T.nAbout[I])+' · Olzhabek Adilbek';jump(0);settle(p);words($('h1',p));view=v}
+const route=first=>{const h=location.hash.slice(1),v=find(h)||h==='about'?h:'';tipOff();if(v){if(!view)back=scrollY;$('#home').hidden=true;const p=$('#page');p.hidden=false;p.innerHTML=body(v);wire(p);document.title=(find(v)?.t||tr(T.nAbout))+' · Olzhabek Adilbek';jump(0);settle(p);words($('h1',p));view=v}
  else{const was=view;view='';$('#page').hidden=true;$('#page').innerHTML='';$('#home').hidden=false;document.title='Olzhabek Adilbek · '+'Product Designer';if(was)lay();if(was&&!hit){jump(back);return}const e=h==='work'||h==='contact'?$('#'+h):null,m=was||first?jump:glide;if(e)m(e);else if(h==='top'||was)m(0)}};
 
 /* ---- words explained on hover, focus or tap ---- */
@@ -208,7 +213,7 @@ const lay=()=>{seed=7;CW=cv.clientWidth;CH=cv.clientHeight;if(!CW)return;const d
 const ez=q=>q<.5?4*q*q*q:1-(-2*q+2)**3/2,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),HOLD=2.7,GO=1.7,LEN=HOLD+GO;
 let run=false,held=calm,clock=0,last=0,mx=-1e4,my=0,shown=-1;
 const at=(f,i)=>{const p=F[f][i];if(f)return p;const a=p[1]+clock*.06;return [O.x+Math.cos(a)*p[0],O.y+Math.sin(a)*p[0]]};
-const draw=()=>{const c=clock/LEN,a=Math.floor(c)%F.length,b=(a+1)%F.length,q=cl(((c%1)*LEN-HOLD)/GO),born=calm?1:cl(clock/1.3),now=q>.6?b:a,rad=R[a]+(R[b]-R[a])*ez(q),sc=Math.min(CW,CH);if(now!==shown){shown=now;$('#stage').textContent=T.stage[now][I]}
+const draw=()=>{const c=clock/LEN,a=Math.floor(c)%F.length,b=(a+1)%F.length,q=cl(((c%1)*LEN-HOLD)/GO),born=calm?1:cl(clock/1.3),now=q>.6?b:a,rad=R[a]+(R[b]-R[a])*ez(q),sc=Math.min(CW,CH);if(now!==shown){shown=now;$('#stage').textContent=tr(T.stage[now])}
  cx.clearRect(0,0,CW,CH);for(const red of[0,1]){cx.beginPath();for(let i=red?0:NR,n=red?NR:N;i<n;i++){const d=D[i];let [X,Y]=at(a,i);if(q>0){const e=ez(cl((q-d.d*.8)/.68)),z=at(b,i),s=Math.sin(Math.PI*e)*sc*.1*d.k;X+=(z[0]-X)*e+Math.cos(d.a)*s;Y+=(z[1]-Y)*e+Math.sin(d.a)*s}
   if(born<1){const e=1-(1-cl((born-d.d*.7)/.72))**4,x0=CW*d.s,y0=CH*((d.a*1.11)%1);X=x0+(X-x0)*e;Y=y0+(Y-y0)*e}
   const dx=X-mx,dy=Y-my,l=Math.hypot(dx,dy);if(l<100&&l>0){const f=(1-l/100)**2*42;X+=dx/l*f;Y+=dy/l*f}cx.moveTo(X+rad,Y);cx.arc(X,Y,rad,0,6.2832)}cx.fillStyle=red?'#ff4a2e':'#17171a';cx.fill()}};
@@ -217,9 +222,9 @@ $('.hero').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const 
 $('#hold').onclick=()=>{held=!held;label($('#hold'),!held)};
 new IntersectionObserver(([e])=>{if(e.isIntersecting&&!run){run=true;last=performance.now();requestAnimationFrame(frame)}else if(!e.isIntersecting)run=false}).observe($('.hero'));
 
-const text=()=>{document.documentElement.lang=I?'en':'ru';$$('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][I]);$('#lang').textContent=I?'RU':'EN';label($('#hold'),!held);shown=-1;home()};
-$('#lang').onclick=()=>{I=1-I;store.set('oa-lang',I?'en':'ru');text();if(view){$('#page').innerHTML=body(view);wire($('#page'))}};
-$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('olzha.adilbek@gmail.com');b.textContent=T.copied[I];setTimeout(()=>b.textContent=T.copy[I],1600)}catch{}};
+const text=()=>{document.documentElement.lang=L==='kz'?'kk':L;$$('[data-t]').forEach(e=>e.textContent=tr(T[e.dataset.t]));$('#lang').value=L;$('#lang').previousElementSibling.textContent=L.toUpperCase();label($('#hold'),!held);shown=-1;home()};
+$('#lang').onchange=e=>{L=e.target.value;store.set('oa-lang',L);text();if(view){$('#page').innerHTML=body(view);wire($('#page'))}};
+$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('olzha.adilbek@gmail.com');b.textContent=tr(T.copied);setTimeout(()=>b.textContent=tr(T.copy),1600)}catch{}};
 const tick=()=>$('#clock').textContent=new Intl.DateTimeFormat('ru',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Almaty'}).format(new Date());tick();setInterval(tick,15000);
 new ResizeObserver(()=>{if(cv.clientWidth&&(cv.clientWidth!==CW||cv.clientHeight!==CH)){lay();if(!run)draw()}}).observe(cv);
 text();lay();addEventListener('hashchange',()=>route());route(true);settle(document.body);if(!view)words($('.hero h1'));
